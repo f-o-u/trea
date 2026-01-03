@@ -1,0 +1,4 @@
+Execution failed for task ':app:mergeDexDebug'.
+com.android.builder.dexing.DexArchiveMergerException: Error while merging dex archives.
+Caused by: Multiple dex files define Lcom/example/app/MyClass;
+	at com.android.builder.dexing.DexArchiveMerger.mergeDexArchives(DexArchiveMerger.java:123)

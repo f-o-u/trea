@@ -1,0 +1,4 @@
+node server.js
+TypeError: Cannot read property 'map' of undefined
+    at Object.<anonymous> (/Users/project/index.js:15:20)
+    at Module._compile (internal/modules/cjs/loader.js:999:30)
