@@ -11,7 +11,7 @@ function App() {
   const fetchLogs = async () => {
     setLoading(true);
     try {
-      const res = await axios.get("http://localhost:5000/fetch-latest-logs");
+      const res = await axios.get("${process.env.REACT_APP_API_URL}/analysis");
       setLogs(res.data.logs);
       setResult("");
     } catch (err) {
@@ -43,7 +43,7 @@ function App() {
       files.forEach((file, idx) => formData.append(`files`, file));
 
       // Multi-agent analysis handled on backend
-      const res = await axios.post("http://localhost:5000/analyze", formData, {
+      const res = await axios.post("https://trea-1-29a2.onrender.com", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
