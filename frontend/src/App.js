@@ -11,7 +11,7 @@ function App() {
   const fetchLogs = async () => {
     setLoading(true);
     try {
-      const res = await axios.get("${process.env.REACT_APP_API_URL}/analysis");
+      const res = await axios.get(`${process.env.REACT_APP_API_URL}/analysis`);
       setLogs(res.data.logs);
       setResult("");
     } catch (err) {
@@ -26,7 +26,7 @@ function App() {
   const handleFiles = (e) => {
     setFiles(Array.from(e.target.files));
     setLogs(""); // Keep logs empty when uploading files
-    setResult(""); 
+    setResult("");
   };
 
   // -------- Analyze logs (multi-agent capable) --------
@@ -40,12 +40,15 @@ function App() {
     try {
       const formData = new FormData();
       if (logs) formData.append("logs", logs);
-      files.forEach((file, idx) => formData.append(`files`, file));
+      files.forEach((file) => formData.append("files", file));
 
-      // Multi-agent analysis handled on backend
-      const res = await axios.post("https://trea-1-29a2.onrender.com", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
+      const res = await axios.post(
+        `${process.env.REACT_APP_API_URL}/analysis`,
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+        }
+      );
 
       setResult(res.data.result);
     } catch (err) {
